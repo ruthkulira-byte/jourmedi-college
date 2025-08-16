@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JourMedi College - Instruire, Inspirer, Innover</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern Global Styles */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --font-primary: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            --font-secondary: 'Montserrat', 'Arial Narrow', sans-serif;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.7;
+            color: #333;
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #1a252f;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #c0392b;
+            color: white;
+        }
+
+        .section {
+            padding: 100px 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.8rem;
+            color: var(--dark-color);
+            position: relative;
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            margin: 20px auto;
+            border-radius: 3px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-family: var(--font-secondary);
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--dark-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            color: var(--dark-color);
+            position: relative;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/backlogo.jpg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .mission-vision {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .mission-card, .vision-card, .values-card, .history-card {
+            background-color: var(--light-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            flex: 1 1 300px;
+            min-width: 250px;
+            transition: var(--transition);
+        }
+
+        .mission-card:hover, .vision-card:hover, .values-card:hover, .history-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .mission-card h3, .vision-card h3, .values-card h3, .history-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            font-family: var(--font-secondary);
+        }
+
+        .mission-card h3 i, .vision-card h3 i, .values-card h3 i, .history-card h3 i {
+            margin-right: 15px;
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+
+        .values-card ul {
+            list-style-type: none;
+        }
+
+        .values-card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .values-card ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+
+        .director-message {
+            background: linear-gradient(135deg, var(--primary-color), #1a252f);
+            color: white;
+            padding: 60px;
+            border-radius: 10px;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .director-message::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .director-message p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .director-info {
+            display: flex;
+            align-items: center;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .director-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 25px;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .director-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .director-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-family: var(--font-secondary);
+        }
+
+        .director-info p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .accreditations {
+            margin-top: 70px;
+        }
+
+        .accreditations h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--dark-color);
+            font-family: var(--font-secondary);
+            position: relative;
+        }
+
+        .accreditations h3::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .accreditations-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .accreditation-item {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            flex: 1 1 150px;
+            min-width: 150px;
+        }
+
+        .accreditation-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .accreditation-item img {
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+            filter: grayscale(100%);
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .accreditation-item:hover img {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        .accreditation-item h4 {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        /* Levels Section */
+        .levels {
+            background-color: var(--light-color);
+        }
+
+        .levels-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .level-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            flex: 1 1 350px;
+            max-width: 400px;
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .level-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .level-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .level-card:hover .level-img img {
+            transform: scale(1.1);
+        }
+
+        .level-content {
+            padding: 30px;
+        }
+
+        .level-content h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+
+        .level-content p {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Training Center Section */
+        .training-center {
+            background-color: white;
+        }
+
+        .training-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background-color: #eee;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn:hover:not(.active) {
+            background-color: #ddd;
+        }
+
+        .training-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .training-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            flex: 1 1 350px;
+            max-width: 400px;
+            display: none;
+        }
+
+        .training-card.show {
+            display: block;
+        }
+
+        .training-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .training-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .training-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .training-card:hover .training-img img {
+            transform: scale(1.1);
+        }
+
+        .training-content {
+            padding: 30px;
+        }
+
+        .training-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            font-family: var(--font-secondary);
+        }
+
+        .training-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .training-duration, .training-mode {
+            display: flex;
+            align-items: center;
+        }
+
+        .training-duration i, .training-mode i {
+            margin-right: 8px;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .training-content p {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team {
+            background-color: var(--light-color);
+        }
+
+        .team-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .team-category {
+            padding: 12px 25px;
+            background-color: #eee;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .team-category.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-category:hover:not(.active) {
+            background-color: #ddd;
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .team-member {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            flex: 1 1 300px;
+            max-width: 350px;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-member:hover .team-img img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            font-family: var(--font-secondary);
+        }
+
+        .team-info p.position {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .team-info p.bio {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .team-contact {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .team-contact a {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .team-contact a:hover {
+            color: var(--secondary-color);
+        }
+
+        .team-contact i {
+            margin-right: 8px;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .team-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            color: var(--dark-color);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .team-social a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Partners Section */
+        .partners {
+            background-color: white;
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .partner-item {
+            background-color: var(--light-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+            flex: 1 1 200px;
+            min-width: 200px;
+        }
+
+        .partner-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .partner-item img {
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+
+        .partner-item:hover img {
+            filter: grayscale(0);
+        }
+
+        .partner-item h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .partner-item p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .collaboration-form {
+            background-color: var(--light-color);
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            margin-top: 60px;
+        }
+
+        .collaboration-form h2 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+            font-family: var(--font-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-primary);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .stat-item {
+            padding: 40px 30px;
+            flex: 1 1 200px;
+            max-width: 250px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-item i {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-family: var(--font-secondary);
+        }
+
+        .stat-item p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light-color);
+        }
+
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background-color: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            display: none;
+            transition: var(--transition);
+        }
+
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .testimonial img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 25px;
+            border: 5px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .testimonial h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+            font-family: var(--font-secondary);
+        }
+
+        .testimonial-rating {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .testimonial-nav button {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            margin: 0 15px;
+            transition: var(--transition);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-nav button:hover {
+            color: var(--secondary-color);
+            background-color: rgba(44, 62, 80, 0.1);
+        }
+
+        /* News Section */
+        .news {
+            background-color: white;
+        }
+
+        .news-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .news-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            flex: 1 1 350px;
+            max-width: 400px;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .news-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .news-img img {
+            transform: scale(1.1);
+        }
+
+        .news-content {
+            padding: 30px;
+        }
+
+        .news-date {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .news-content h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            font-family: var(--font-secondary);
+        }
+
+        .news-content p {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-color);
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            justify-content: center;
+        }
+
+        .contact-info {
+            flex: 1 1 400px;
+            max-width: 500px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-family: var(--font-secondary);
+        }
+
+        .contact-details {
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .contact-item-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .contact-item-content p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .map-container {
+            height: 350px;
+            margin-top: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-form {
+            flex: 1 1 400px;
+            max-width: 600px;
+        }
+
+        .contact-form h3 {
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-family: var(--font-secondary);
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 25px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-primary);
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+        }
+
+        .contact-form textarea {
+            height: 180px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+            justify-content: space-between;
+        }
+
+        .footer-col {
+            flex: 1 1 250px;
+            max-width: 300px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+            font-family: var(--font-secondary);
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+            color: #ddd;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .footer-social a:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 25px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            font-family: var(--font-primary);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #c0392b;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .footer-bottom a {
+            color: var(--secondary-color);
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        .powered-by {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .powered-by a {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .section {
+                padding: 70px 0;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .mission-card, .vision-card, .values-card, .history-card {
+                flex: 1 1 45%;
+            }
+
+            .director-message {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 90px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 90px);
+                background-color: white;
+                transition: var(--transition);
+                z-index: 999;
+                padding: 30px 20px;
+                overflow-y: auto;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .mission-card, .vision-card, .values-card, .history-card {
+                flex: 1 1 100%;
+            }
+
+            .director-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .director-img {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .training-filters, .team-categories {
+                justify-content: flex-start;
+            }
+
+            .contact-container {
+                flex-direction: column;
+            }
+
+            .contact-info, .contact-form {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .director-message {
+                padding: 30px 20px;
+            }
+
+            .director-message p {
+                font-size: 1rem;
+            }
+
+            .testimonial {
+                padding: 30px 20px;
+            }
+
+            .testimonial p {
+                font-size: 1rem;
+            }
+
+            .footer-col {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-bottom a {
+                margin: 5px 0;
+                display: block;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            animation: modalFadeIn 0.3s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-family: var(--font-secondary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--secondary-color);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="images/remove.png" alt="JourMedi College Logo" id="logo-img">
+                <div class="logo-text">
+                    <h1>JourMedi College</h1>
+                    <p>Instruire, Inspirer, Innover</p>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#programs">Programmes</a></li>
+                    <li><a href="#training">Formation professionnelle</a></li>
+                    <li><a href="#team">Équipe</a></li>
+                    <li><a href="#partners">Partenariats</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Bienvenue à JourMedi College</h1>
+                <p>Une éducation de qualité pour préparer les leaders de demain. De la maternelle à la formation professionnelle, nous offrons un parcours éducatif complet.</p>
+                <div class="hero-btns">
+                    <a href="#programs" class="btn">Nos Programmes</a>
+                    <a href="#contact" class="btn btn-secondary">Nous Contacter</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about" id="about">
+            <div class="container">
+                <h2 class="section-title">À Propos de Nous</h2>
+                
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <h3><i class="fas fa-bullseye"></i> Notre Mission</h3>
+                        <p>Fournir une éducation de qualité qui équipe les étudiants avec les connaissances, compétences et valeurs nécessaires pour exceller dans un monde en constante évolution. Nous nous engageons à créer un environnement d'apprentissage inclusif qui encourage l'excellence académique, la pensée critique et la croissance personnelle.</p>
+                    </div>
+                    <div class="vision-card">
+                        <h3><i class="fas fa-eye"></i> Notre Vision</h3>
+                        <p>Être reconnu comme un leader dans l'éducation en Afrique, formant des diplômés innovants, éthiques et compétents qui contribuent positivement à leur communauté et au monde. Nous aspirons à être un modèle d'excellence éducative et un catalyseur de changement social.</p>
+                    </div>
+                    <div class="values-card">
+                        <h3><i class="fas fa-heart"></i> Nos Valeurs</h3>
+                        <ul>
+                            <li>Excellence académique et professionnelle</li>
+                            <li>Intégrité et éthique</li>
+                            <li>Innovation et créativité</li>
+                            <li>Respect et diversité</li>
+                            <li>Engagement communautaire</li>
+                            <li>Apprentissage tout au long de la vie</li>
+                        </ul>
+                    </div>
+                    <div class="history-card">
+                        <h3><i class="fas fa-history"></i> Qui Nous Sommes</h3>
+                        <p>Fondé en 1998, JourMedi College a commencé comme une petite école primaire avec 50 élèves. Aujourd'hui, nous sommes une institution éducative complète offrant des programmes de la maternelle à la formation professionnelle, avec plus de 1500 étudiants et 80 membres du personnel.</p>
+                    </div>
+                </div>
+
+                <div class="director-message">
+                    <p>« Chez JourMedi College, nous croyons que chaque enfant a un potentiel illimité. Notre rôle est de fournir l'environnement, les ressources et le soutien nécessaires pour que ce potentiel s'épanouisse. Nous ne formons pas seulement des étudiants, nous formons les leaders de demain - des individus équipés pour faire face aux défis complexes de notre monde avec compétence, compassion et intégrité. »</p>
+                    <div class="director-info">
+                        <div class="director-img">
+                            <img src="images/piere.jpg" alt="Directeur de JourMedi College">
+                        </div>
+                        <div>
+                            <h4>Dr. Pierre Uziel</h4>
+                            <p>Directeur Général, JourMedi College</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accreditations">
+                    <h3>Accréditations & Partenariats</h3>
+                    <div class="accreditations-grid">
+                        <div class="accreditation-item">
+                            <img src="images/ministere1.jpg" alt="Ministère de l'Éducation">
+                            <h4>Ministère de l'Éducation</h4>
+                        </div>
+                        <div class="accreditation-item">
+                            <img src="images/unesco.jpg" alt="UNESCO">
+                            <h4>UNESCO</h4>
+                        </div>
+                        <div class="accreditation-item">
+                            <img src="images/cambridge.jpg" alt="Cambridge International">
+                            <h4>Cambridge International</h4>
+                        </div>
+                        <div class="accreditation-item">
+                            <img src="images/microsof.jpg" alt="Microsoft Education">
+                            <h4>Microsoft Education</h4>
+                        </div>
+                        <div class="accreditation-item">
+                            <img src="images/chambere.jpg" alt="Chambre de Commerce">
+                            <h4>Chambre de Commerce</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section class="section levels" id="programs">
+            <div class="container">
+                <h2 class="section-title">Nos Programmes</h2>
+                <div class="levels-grid">
+                    <div class="level-card">
+                        <div class="level-img">
+                            <img src="https://images.unsplash.com/photo-1600494603989-9650cf6ddd3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1630&q=80" alt="Maternelle">
+                        </div>
+                        <div class="level-content">
+                            <h3>Maternelle</h3>
+                            <p>Un environnement chaleureux et stimulant pour les premiers pas éducatifs de votre enfant, basé sur le jeu et l'exploration.</p>
+                            <a href="#maternelle-details" class="btn">Découvrir</a>
+                        </div>
+                    </div>
+                    <div class="level-card">
+                        <div class="level-img">
+                            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Primaire">
+                        </div>
+                        <div class="level-content">
+                            <h3>Primaire</h3>
+                            <p>Un programme complet qui développe les compétences fondamentales tout en nourrissant la curiosité naturelle des enfants.</p>
+                            <a href="#primaire-details" class="btn">Découvrir</a>
+                        </div>
+                    </div>
+                    <div class="level-card">
+                        <div class="level-img">
+                            <img src="images/secondare.jpg" alt="Secondaire">
+                        </div>
+                        <div class="level-content">
+                            <h3>Secondaire</h3>
+                            <p>Une préparation rigoureuse pour les études supérieures avec des options spécialisées et un accompagnement personnalisé.</p>
+                            <a href="#secondaire-details" class="btn">Découvrir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Center Section -->
+        <section class="section training-center" id="training">
+            <div class="container">
+                <h2 class="section-title">Centre de Formation Professionnelle</h2>
+                
+                <div class="training-filters">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="technologie">Technologies</button>
+                    <button class="filter-btn" data-filter="technique">Techniques & Artisanat</button>
+                    <button class="filter-btn" data-filter="business">Business</button>
+                    <button class="filter-btn" data-filter="arts">Arts & Communication</button>
+                    <button class="filter-btn" data-filter="sante">Santé & Social</button>
+                </div>
+                
+                <div class="training-grid">
+                    <!-- Technologie -->
+                    <div class="training-card technologie show">
+                        <div class="training-img">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Développement Web">
+                        </div>
+                        <div class="training-content">
+                            <h3>Développement Web Full Stack</h3>
+                            <div class="training-meta">
+                                <span class="training-duration"><i class="far fa-clock"></i> 6 mois</span>
+                                <span class="training-mode"><i class="fas fa-laptop-house"></i> Hybride</span>
+                            </div>
+                            <p>Formation intensive couvrant HTML, CSS, JavaScript, React, Node.js et bases de données pour devenir développeur web complet.</p>
+                            <a href="#devweb-details" class="btn">Détails</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Technique -->
+                    <div class="training-card technique show">
+                        <div class="training-img">
+                            <img src="images/electriciter.jpg" alt="Électricité Bâtiment">
+                        </div>
+                        <div class="training-content">
+                            <h3>Électricité Bâtiment</h3>
+                            <div class="training-meta">
+                                <span class="training-duration"><i class="far fa-clock"></i> 4 mois</span>
+                                <span class="training-mode"><i class="fas fa-user-graduate"></i> Présentiel</span>
+                            </div>
+                            <p>Acquérir les compétences pratiques pour installer, entretenir et dépanner les installations électriques résidentielles et commerciales.</p>
+                            <a href="#elec-details" class="btn">Détails</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Business -->
+                    <div class="training-card business show">
+                        <div class="training-img">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1511&q=80" alt="Gestion d'Entreprise">
+                        </div>
+                        <div class="training-content">
+                            <h3>Gestion d'Entreprise & Entrepreneuriat</h3>
+                            <div class="training-meta">
+                                <span class="training-duration"><i class="far fa-clock"></i> 3 mois</span>
+                                <span class="training-mode"><i class="fas fa-laptop-house"></i> Hybride</span>
+                            </div>
+                            <p>Apprenez à créer et gérer une entreprise viable, de la conception du business plan à la gestion financière et marketing.</p>
+                            <a href="#gestion-details" class="btn">Détails</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Arts -->
+                    <div class="training-card arts show">
+                        <div class="training-img">
+                            <img src="images/drafic.jpg" alt="Design Graphique">
+                        </div>
+                        <div class="training-content">
+                            <h3>Design Graphique & Multimédia</h3>
+                            <div class="training-meta">
+                                <span class="training-duration"><i class="far fa-clock"></i> 5 mois</span>
+                                <span class="training-mode"><i class="fas fa-laptop-house"></i> Hybride</span>
+                            </div>
+                            <p>Maîtrisez les outils Adobe (Photoshop, Illustrator, InDesign) et les principes du design pour créer des supports visuels professionnels.</p>
+                            <a href="#design-details" class="btn">Détails</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Santé -->
+                    <div class="training-card sante show">
+                        <div class="training-img">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Soins Infirmiers">
+                        </div>
+                        <div class="training-content">
+                            <h3>Auxiliaire de Santé & Soins Infirmiers</h3>
+                            <div class="training-meta">
+                                <span class="training-duration"><i class="far fa-clock"></i> 8 mois</span>
+                                <span class="training-mode"><i class="fas fa-user-graduate"></i> Présentiel</span>
+                            </div>
+                            <p>Formation pratique aux soins de base, premiers secours et assistance médicale pour travailler en milieu hospitalier ou à domicile.</p>
+                            <a href="#sante-details" class="btn">Détails</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section team" id="team">
+            <div class="container">
+                <h2 class="section-title">Notre Équipe</h2>
+                
+                <div class="team-categories">
+                    <button class="team-category active" data-category="all">Tous</button>
+                    <button class="team-category" data-category="direction">Direction</button>
+                    <button class="team-category" data-category="enseignement">Enseignants</button>
+                    <button class="team-category" data-category="formation">Formateurs</button>
+                    <button class="team-category" data-category="administration">Administration</button>
+                </div>
+                
+                <div class="team-grid">
+                    <!-- President -->
+                    <div class="team-member direction">
+                        <div class="team-img">
+                            <img src="images/president.jpg" alt="Président">
+                        </div>
+                        <div class="team-info">
+                            <h3>Dr. Eddy Mulamba</h3>
+                            <p class="position">Président-Fondateur</p>
+                            <p class="bio">Fondateur de JourMedi College avec plus de 30 ans d'expérience dans l'éducation et le développement communautaire.</p>
+                            <div class="team-contact">
+                                <a href="mailto:president@jourmedi.edu"><i class="fas fa-envelope"></i> president@jourmedi.edu</a>
+                                <a href="tel:+22512345678"><i class="fas fa-phone"></i> +254 105 152 874</a>
+                            </div>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Directeur Général -->
+                    <div class="team-member direction">
+                        <div class="team-img">
+                            <img src="images/pastor sam.jpg" alt="Directeur Général">
+                        </div>
+                        <div class="team-info">
+                            <h3>Dr. Samuel Kabeya</h3>
+                            <p class="position">Directeur Général</p>
+                            <p class="bio">Docteur en Sciences de l'Éducation avec 20 ans d'expérience dans la gestion d'institutions éducatives.</p>
+                            <div class="team-contact">
+                                <a href="mailto:directeur@jourmedi.edu"><i class="fas fa-envelope"></i> directeur@jourmedi.edu</a>
+                                <a href="tel:+22587654321"><i class="fas fa-phone"></i> +254 768 952 563</a>
+                            </div>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Promoteur -->
+                    <div class="team-member direction">
+                        <div class="team-img">
+                            <img src="images/netaj.jpg" alt="Promoteur">
+                        </div>
+                        <div class="team-info">
+                            <h3>Mme. JourMedi Neta</h3>
+                            <p class="position">Promoteur</p>
+                            <p class="bio">Entrepreneure sociale et philanthrope engagée dans le développement de l'éducation en Afrique.</p>
+                            <div class="team-contact">
+                                <a href="mailto:promoteur@jourmedi.edu"><i class="fas fa-envelope"></i> promoteur@jourmedi.edu</a>
+                                <a href="tel:+22598765432"><i class="fas fa-phone"></i> +243 977 471 938</a>
+                            </div>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Directeur des Études -->
+                    <div class="team-member direction">
+                        <div class="team-img">
+                            <img src="images/shamiel.jpg" alt="Directeur des Études">
+                        </div>
+                        <div class="team-info">
+                            <h3>DR. Shamiel Mein</h3>
+                            <p class="position">Directeur des Études</p>
+                            <p class="bio">Spécialiste en pédagogie et conception de programmes éducatifs adaptés au contexte africain.</p>
+                            <div class="team-contact">
+                                <a href="mailto:etudes@jourmedi.edu"><i class="fas fa-envelope"></i> etudes@jourmedi.edu</a>
+                                <a href="tel:+254 105 152 874"><i class="fas fa-phone"></i> +225 23 45 67 89</a>
+                            </div>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enseignants -->
+                    <div class="team-member enseignement">
+                        <div class="team-img">
+                            <img src="images/hope.jpg" alt="Prof de Sciences">
+                        </div>
+                        <div class="team-info">
+                            <h3>Mme. Hope Kemounto</h3>
+                            <p class="position">Professeure de Sciences</p>
+                            <p class="bio">15 ans d'expérience dans l'enseignement des sciences avec une approche pratique et expérimentale.</p>
+                            <div class="team-contact">
+                                <a href="mailto:sciences@jourmedi.edu"><i class="fas fa-envelope"></i> sciences@jourmedi.edu</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member enseignement">
+                        <div class="team-img">
+                            <img src="images/liit.jpg" alt="Prof de Lettres">
+                        </div>
+                        <div class="team-info">
+                            <h3>M. Reagan Mulamba</h3>
+                            <p class="position">Professeur de Lettres</p>
+                            <p class="bio">Spécialiste de littérature africaine et francophone, passionné par le développement des compétences rédactionnelles.</p>
+                            <div class="team-contact">
+                                <a href="mailto:lettres@jourmedi.edu"><i class="fas fa-envelope"></i> lettres@jourmedi.edu</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formateurs -->
+                    <div class="team-member formation">
+                        <div class="team-img">
+                            <img src="images/pastor samuel.jpg" alt="Formateur en Informatique">
+                        </div>
+                        <div class="team-info">
+                            <h3>M. Kabeya Tech</h3>
+                            <p class="position">Formateur en Développement Web</p>
+                            <p class="bio">Développeur full-stack avec 10 ans d'expérience professionnelle, spécialisé dans les technologies modernes.</p>
+                            <div class="team-contact">
+                                <a href="mailto:informatique@jourmedi.edu"><i class="fas fa-envelope"></i> informatique@jourmedi.edu</a>
+                            </div>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-github"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member formation">
+                        <div class="team-img">
+                            <img src="images/bellyan.jpg" alt="Formatrice en Santé">
+                        </div>
+                        <div class="team-info">
+                            <h3>Mme. Bellyane Malumba</h3>
+                            <p class="position">Formatrice en Soins Infirmiers</p>
+                            <p class="bio">Infirmière diplômée d'État avec 15 ans d'expérience hospitalière, passionnée par la formation pratique.</p>
+                            <div class="team-contact">
+                                <a href="mailto:sante@jourmedi.edu"><i class="fas fa-envelope"></i> sante@jourmedi.edu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Section -->
+        <section class="section partners" id="partners">
+            <div class="container">
+                <h2 class="section-title">Partenariats & Entreprises</h2>
+                
+                <div class="partners-grid">
+                    <div class="partner-item">
+                        <img src="images/kabeyatech.jpg" alt="Entreprise Partenaire 1">
+                        <h3>Kabeya Tech Group</h3>
+                        <p>Partenariat pour les stages en développement informatique et embauche de nos diplômés</p>
+                    </div>
+                    <div class="partner-item">
+                        <img src="images/hospitalmul.jpg" alt="Entreprise Partenaire 2">
+                        <h3>Mulamba Hôpital Général</h3>
+                        <p>Accueil des stagiaires en soins infirmiers et formation pratique</p>
+                    </div>
+                    <div class="partner-item">
+                        <img src="images/wp.jpg" alt="Entreprise Partenaire 3">
+                        <h3>Wonderful People Bank</h3>
+                        <p>Collaboration pour les formations en gestion financière et stages en banque</p>
+                    </div>
+                    <div class="partner-item">
+                        <img src="images/logo.png" alt="Entreprise Partenaire 4">
+                        <h3>Neta Couture</h3>
+                        <p>Valorisation des métiers artisanaux et débouchés pour nos étudiants</p>
+                    </div>
+                </div>
+                
+                <div class="collaboration-form">
+                    <h2>Devenir Partenaire</h2>
+                    <form id="partnership-form">
+                        <div class="form-group">
+                            <label for="company-name">Nom de l'Entreprise/Organisation</label>
+                            <input type="text" id="company-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-person">Personne de Contact</label>
+                            <input type="text" id="contact-person" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-phone">Téléphone</label>
+                            <input type="tel" id="contact-phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="collab-type">Type de Collaboration Suggérée</label>
+                            <select id="collab-type" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="stages">Offres de stages</option>
+                                <option value="emploi">Embauche de diplômés</option>
+                                <option value="formation">Co-formation</option>
+                                <option value="equipement">Don d'équipements</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="collab-details">Détails de la Proposition</label>
+                            <textarea id="collab-details" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Envoyer la Demande</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="section stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>25+</h3>
+                        <p>Ans d'expérience</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <h3>1500+</h3>
+                        <p>Étudiants</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>80+</h3>
+                        <p>Enseignants qualifiés</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <h3>95%</h3>
+                        <p>Réussite aux examens</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section testimonials">
+            <div class="container">
+                <h2 class="section-title">Témoignages</h2>
+                <div class="testimonials-slider">
+                    <div class="testimonial active">
+                        <img src="images/giselle.jpg" alt="Parent témoin">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Mon fils a fait des progrès remarquables depuis qu'il a rejoint JourMedi College. Les enseignants sont attentionnés et compétents, et l'environnement est vraiment propice à l'apprentissage."</p>
+                        <h4>Giselle Nzita</h4>
+                        <p>Parent d'élève en primaire</p>
+                    </div>
+                    <div class="testimonial">
+                        <img src="images/djeck.jpg" alt="Ancien élève témoin">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"La formation professionnelle en informatique que j'ai suivie à JourMedi College m'a directement mené à un emploi bien rémunéré. Les formateurs ont une réelle expérience du terrain."</p>
+                        <h4>Djeck Mulamba</h4>
+                        <p>Ancien élève, maintenant développeur</p>
+                    </div>
+                    <div class="testimonial">
+                        <img src="images/judia.jpg" alt="Partenaire témoin">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"Nous collaborons avec JourMedi College pour accueillir des stagiaires depuis 5 ans. Leur niveau de préparation et leur professionnalisme sont toujours excellents."</p>
+                        <h4>Judia Rose</h4>
+                        <p>Directrice RH, Entreprise Partenaire</p>
+                    </div>
+                    <div class="testimonial-nav">
+                        <button id="prev-testimonial"><i class="fas fa-chevron-left"></i></button>
+                        <button id="next-testimonial"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="section news">
+            <div class="container">
+                <h2 class="section-title">Actualités & Événements</h2>
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Portes ouvertes">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">15 Juin 2023</div>
+                            <h3>Journée Portes Ouvertes</h3>
+                            <p>Venez découvrir nos installations, rencontrer notre équipe pédagogique et en apprendre plus sur nos programmes le 24 juin prochain.</p>
+                            <a href="#" class="btn">En savoir plus</a>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1542621334-a254cf47733d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Nouveau programme">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">2 Mai 2023</div>
+                            <h3>Lancement d'un Nouveau Programme</h3>
+                            <p>Nous sommes fiers d'annoncer notre nouveau programme en Développement Durable et Énergies Renouvelables à partir de la rentrée prochaine.</p>
+                            <a href="#" class="btn">En savoir plus</a>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Réussite aux examens">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">20 Avril 2023</div>
+                            <h3>Résultats Exceptionnels</h3>
+                            <p>Félicitations à nos élèves qui ont obtenu 98% de réussite au baccalauréat cette année, avec 65% de mentions !</p>
+                            <a href="#" class="btn">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center" style="margin-top: 40px;">
+                    <a href="#" class="btn">Voir toutes les actualités</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <h2 class="section-title">Contactez-Nous</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Coordonnées</h3>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div class="contact-item-content">
+                                    <h4>Adresse</h4>
+                                    <p>123 Avenue de l'Éducation, Kinshasa, RD Congo</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div class="contact-item-content">
+                                    <h4>Téléphone</h4>
+                                    <p>+254 105 152 874</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div class="contact-item-content">
+                                    <h4>Email</h4>
+                                    <p>elsamuelkabeya@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <div class="contact-item-content">
+                                    <h4>Heures d'Ouverture</h4>
+                                    <p>Lundi - Vendredi: 7h30 - 17h30<br>Samedi: 8h - 12h</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3972.123456789012!2d-4.123456789012345!3d5.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMDcnMjQuNCJOIDTCsDA3JzA0LjQiVw!5e0!3m2!1sen!2sci!4v1234567890123!5m2!1sen!2sci" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Envoyez-nous un Message</h3>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Nom Complet</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Sujet</label>
+                                <select id="subject" required>
+                                    <option value="">Sélectionnez un sujet</option>
+                                    <option value="admission">Admission</option>
+                                    <option value="program">Programmes</option>
+                                    <option value="training">Formation Professionnelle</option>
+                                    <option value="partnership">Partenariat</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Envoyer le Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>JourMedi College</h3>
+                    <p>Instruire, Inspirer, Innover depuis 1998. Nous nous engageons à fournir une éducation de qualité de la maternelle à la formation professionnelle.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#programs">Programmes</a></li>
+                        <li><a href="#training">Formation Professionnelle</a></li>
+                        <li><a href="#team">Notre Équipe</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Programmes</h3>
+                    <ul class="footer-links">
+                        <li><a href="#maternelle-details">Maternelle</a></li>
+                        <li><a href="#primaire-details">Primaire</a></li>
+                        <li><a href="#secondaire-details">Secondaire</a></li>
+                        <li><a href="#technologie">Technologies</a></li>
+                        <li><a href="#business">Business</a></li>
+                        <li><a href="#sante">Santé & Social</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Abonnez-vous à notre newsletter pour recevoir les dernières actualités et offres spéciales.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Votre email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                    <div class="contact-item" style="margin-top: 20px;">
+                        <i class="fas fa-phone"></i>
+                        <div class="contact-item-content">
+                            <h4>Téléphone</h4>
+                            <p>+254 105 152 874</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-item-content">
+                            <h4>Email</h4>
+                            <p>elsamuelkabeya@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 JourMedi College. Tous droits réservés. | <a href="#">Mentions Légales</a> | <a href="#">Politique de Confidentialité</a></p>
+                <p class="powered-by">Powered by <a href="#">Kabeya Tech Group</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mainNav = document.getElementById('main-nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const prevBtn = document.getElementById('prev-testimonial');
+        const nextBtn = document.getElementById('next-testimonial');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonials.forEach(testimonial => {
+                testimonial.classList.remove('active');
+            });
+            testimonials[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            let newIndex = currentTestimonial - 1;
+            if (newIndex < 0) {
+                newIndex = testimonials.length - 1;
+            }
+            showTestimonial(newIndex);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            let newIndex = currentTestimonial + 1;
+            if (newIndex >= testimonials.length) {
+                newIndex = 0;
+            }
+            showTestimonial(newIndex);
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            let newIndex = currentTestimonial + 1;
+            if (newIndex >= testimonials.length) {
+                newIndex = 0;
+            }
+            showTestimonial(newIndex);
+        }, 5000);
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('active');
+            } else {
+                backToTopBtn.classList.remove('active');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Sticky header on scroll
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Form submission handling
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Here you would normally send the form data to a server
+                alert('Merci pour votre message! Nous vous contacterons bientôt.');
+                form.reset();
+            });
+        });
+
+        // Training filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const trainingCards = document.querySelectorAll('.training-card');
+
+        if (filterBtns.length > 0) {
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    const filterValue = btn.getAttribute('data-filter');
+                    
+                    trainingCards.forEach(card => {
+                        if (filterValue === 'all') {
+                            card.classList.add('show');
+                        } else if (card.classList.contains(filterValue)) {
+                            card.classList.add('show');
+                        } else {
+                            card.classList.remove('show');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Team category filter functionality
+        const teamCategories = document.querySelectorAll('.team-category');
+        const teamMembers = document.querySelectorAll('.team-member');
+
+        if (teamCategories.length > 0) {
+            teamCategories.forEach(category => {
+                category.addEventListener('click', () => {
+                    // Remove active class from all categories
+                    teamCategories.forEach(c => c.classList.remove('active'));
+                    // Add active class to clicked category
+                    category.classList.add('active');
+                    
+                    const categoryValue = category.getAttribute('data-category');
+                    
+                    teamMembers.forEach(member => {
+                        if (categoryValue === 'all') {
+                            member.style.display = 'block';
+                        } else if (member.classList.contains(categoryValue)) {
+                            member.style.display = 'block';
+                        } else {
+                            member.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>
